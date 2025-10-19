@@ -1,0 +1,4 @@
+rootProject.name = 'temporal-workflow-framework'
+include 'workflow-common', 'workflow-one', 'workflow-two', 'index-master-service'
+include 'workflow-core'
+

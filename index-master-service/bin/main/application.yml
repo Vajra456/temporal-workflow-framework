@@ -1,0 +1,50 @@
+server:
+  port: 8086
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    io.temporal: INFO
+    org.springframework: INFO
+    org.springframework.kafka: INFO
+    org.springframework.web: INFO
+    org.springframework.boot: INFO
+    org.springframework.boot.autoconfigure: INFO
+    org.springframework.boot.autoconfigure.web: INFO
+    in.uidai.indexmaster: DEBUG
+
+spring:
+  application:
+    name: index-master-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    topic: ${KAFKA_TOPIC:index-master-topic}
+    group-id: ${KAFKA_GROUP:index-master-group}
+    consumer:
+      group-id: index-master-service-group
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.json.trusted.packages: "in.uidai.workflow.*"
+        spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+index-master-service:
+  reply-topic: index-master-reply
+  origin-tracker-reply-topic: origin-tracker-reply
+
+temporal:
+  service-address: ${TEMPORAL_SERVICE_ADDRESS:localhost:7233}
+  namespace: default
+  task-queue: ${TEMPORAL_TASK_QUEUE:index-master-queue}
+  worker:
+    enabled: true

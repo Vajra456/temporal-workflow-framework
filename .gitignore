@@ -1,0 +1,35 @@
+# Compiled class files
+*.class
+
+# Build directories
+/build/
+*/build/
+/.gradle/
+.gradle/
+out/
+target/
+
+# Gradle
+!gradle/wrapper/gradle-wrapper.jar
+.gradle/
+build/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Application specific
+application-local.yml
+application-dev.yml
+

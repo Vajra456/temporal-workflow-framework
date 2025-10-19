@@ -1,0 +1,33 @@
+server:
+  port: 8085
+logging:
+  level:
+    io.temporal: INFO
+    org.springframework: INFO
+    org.springframework.kafka: INFO
+    org.springframework.web: INFO
+    org.springframework.boot: INFO
+    org.springframework.boot.autoconfigure: INFO
+    org.springframework.boot.autoconfigure.web: INFO
+    in.uidai.workflow: DEBUG
+spring:
+  application:
+    name: workflow-core
+  
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: workflow-core-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "in.uidai.workflow.*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  
+  temporal:
+    service-address: ${TEMPORAL_SERVICE_ADDRESS:localhost:7233}
+    namespace: default
+    task-queue: workflow-core-queue

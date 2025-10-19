@@ -1,0 +1,40 @@
+version: '3.7'
+services:
+  temporal:
+    image: temporalio/auto-setup:1.21.3
+    ports:
+      - "7233:7233"
+    environment:
+      - DB=mysql
+      - DB_PORT=3306
+      - MYSQL_USER=temporal
+      - MYSQL_PWD=temporal
+      - MYSQL_SEEDS=temporal-mysql
+    depends_on:
+      - temporal-mysql
+  temporal-mysql:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=temporal
+      - MYSQL_DATABASE=temporal
+      - MYSQL_USER=temporal
+      - MYSQL_PASSWORD=temporal
+    ports:
+      - "3306:3306"
+    command: >
+      --default-authentication-plugin=mysql_native_password 
+      --character-set-server=utf8mb4 
+      --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - temporal_mysql_data:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d
+  temporal-ui:
+    image: temporalio/ui:2.19.0
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+    ports:
+      - "8088:8080"
+    depends_on:
+      - temporal
+volumes:
+  temporal_mysql_data:
